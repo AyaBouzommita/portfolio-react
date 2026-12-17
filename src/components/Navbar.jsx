@@ -16,9 +16,9 @@ export default function Navbar({ theme, toggleTheme }) {
   const navLinks = [
     { label: 'Accueil', href: '#home' },
     { label: 'Projets', href: '#projects' },
+    { label: 'Expériences', href: '#experiences' },
     { label: 'Démos', href: '#demos' },
     { label: 'Rapports', href: '#reports' },
-    { label: 'Présentations', href: '#presentations' },
     { label: 'Compétences', href: '#skills' },
     { label: 'Contact', href: '#contact' },
   ];

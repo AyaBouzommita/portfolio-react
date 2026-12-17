@@ -59,32 +59,67 @@ export default function Projects() {
   };
 
   const filteredProjects = useMemo(() => {
-    return projects.filter((project) => {
-      const matchesCategory =
-        activeCategory === 'all' ||
-        project.category === activeCategory ||
-        (Array.isArray(project.categories) && project.categories.includes(activeCategory));
-      const matchesYear = selectedYear === 'all' || project.year === selectedYear;
-      const matchesStack = selectedStack === 'all' || project.stack === selectedStack;
-      const matchesCompetence =
-        selectedCompetence === 'all' ||
-        (project.competences && project.competences.includes(selectedCompetence));
-
-      const q = searchQuery.trim().toLowerCase();
-      if (!q) {
-        return matchesCategory && matchesYear && matchesStack && matchesCompetence;
+    const matchesSelectedCategory = (project) => {
+      if (activeCategory === 'all') return true;
+      if (activeCategory === 'fullstack') {
+        return (
+          project.category === 'fullstack' ||
+          project.category === 'devops' ||
+          (Array.isArray(project.categories) &&
+            (project.categories.includes('fullstack') || project.categories.includes('devops')))
+        );
       }
+      if (activeCategory === 'academic') {
+        return (
+          project.category === 'frontend' ||
+          project.category === 'academic' ||
+          (Array.isArray(project.categories) &&
+            (project.categories.includes('frontend') || project.categories.includes('academic')))
+        );
+      }
+      return (
+        project.category === activeCategory ||
+        (Array.isArray(project.categories) && project.categories.includes(activeCategory))
+      );
+    };
 
-      const matchesSearch =
-        project.title.toLowerCase().includes(q) ||
-        project.subtitle.toLowerCase().includes(q) ||
-        project.description.toLowerCase().includes(q) ||
-        (project.stack && project.stack.toLowerCase().includes(q)) ||
-        (project.competences && project.competences.some((c) => c.toLowerCase().includes(q))) ||
-        project.tags.some((t) => t.toLowerCase().includes(q));
+    const getPriorityRank = (project) => {
+      const id = (project.id || '').toLowerCase();
+      const title = (project.title || '').toLowerCase();
+      if (id === 'gestion-oleiculture' || title.includes('oliveya')) return 1;
+      if (id === 'arabic-ocr-multimodal' || title.includes('arabic multimodal ocr')) return 2;
+      if (id === 'autoflow-ai' || title.includes('autoflow')) return 3;
+      if (title.includes('flower classification')) return 4;
+      if (title.includes('kepler exoplanet')) return 5;
+      if (title.includes('arabic tweet classification')) return 6;
+      return 100;
+    };
 
-      return matchesCategory && matchesYear && matchesStack && matchesCompetence && matchesSearch;
-    });
+    return projects
+      .filter((project) => {
+        const matchesCategory = matchesSelectedCategory(project);
+        const matchesYear = selectedYear === 'all' || project.year === selectedYear;
+        const matchesStack = selectedStack === 'all' || project.stack === selectedStack;
+        const matchesCompetence =
+          selectedCompetence === 'all' ||
+          (project.competences && project.competences.includes(selectedCompetence));
+
+        const q = searchQuery.trim().toLowerCase();
+        if (!q) {
+          return matchesCategory && matchesYear && matchesStack && matchesCompetence;
+        }
+
+        const matchesSearch =
+          project.title.toLowerCase().includes(q) ||
+          project.subtitle.toLowerCase().includes(q) ||
+          project.description.toLowerCase().includes(q) ||
+          (project.stack && project.stack.toLowerCase().includes(q)) ||
+          (project.competences && project.competences.some((c) => c.toLowerCase().includes(q))) ||
+          project.tags.some((t) => t.toLowerCase().includes(q));
+
+        return matchesCategory && matchesYear && matchesStack && matchesCompetence && matchesSearch;
+      })
+      .sort((a, b) => getPriorityRank(a) - getPriorityRank(b));
   }, [projects, activeCategory, searchQuery, selectedYear, selectedStack, selectedCompetence]);
 
   return (
@@ -365,17 +400,22 @@ export default function Projects() {
                         <span>Colab</span>
                       </a>
                     )}
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`${
-                        project.liveUrl || project.videoUrl || project.colabUrl ? 'flex-1' : 'w-full'
-                      } inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition-all`}
-                    >
-                      <Github className="w-3.5 h-3.5" />
-                      <span>Code Source</span>
-                    </a>
+                    {project.githubUrl &&
+                      !['flower classification', 'kepler exoplanet', 'arabic tweet classification'].some((t) =>
+                        (project.title || '').toLowerCase().includes(t)
+                      ) && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`${
+                            project.liveUrl || project.videoUrl || project.colabUrl ? 'flex-1' : 'w-full'
+                          } inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition-all`}
+                        >
+                          <Github className="w-3.5 h-3.5" />
+                          <span>Code Source</span>
+                        </a>
+                      )}
                   </div>
                 </div>
               </article>

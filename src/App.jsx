@@ -4,6 +4,7 @@ import { PortfolioProvider } from './context/PortfolioContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
+import Experiences from './components/Experiences';
 import Demos from './components/Demos';
 import Reports from './components/Reports';
 import Presentations from './components/Presentations';
@@ -20,6 +21,7 @@ function PortfolioHome({ theme, toggleTheme }) {
       <main className="flex-grow">
         <Hero />
         <Projects />
+        <Experiences />
         <Demos />
         <Reports />
         <Presentations />
@@ -35,9 +37,9 @@ function PortfolioHome({ theme, toggleTheme }) {
 export default function App() {
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('portfolio-theme') || 'dark';
+      return localStorage.getItem('portfolio-theme') || 'light';
     }
-    return 'dark';
+    return 'light';
   });
 
   useEffect(() => {

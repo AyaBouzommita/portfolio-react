@@ -126,28 +126,18 @@ export function PortfolioProvider({ children }) {
       { id: 'all', label: 'Tous les projets', count: projects.length },
       {
         id: 'ai',
-        label: 'AI Engineering, Multi-Agents & Vision',
+        label: 'IA & Systèmes intelligents',
         count: projects.filter((p) => matchesCategory(p, 'ai')).length,
       },
       {
-        id: 'devops',
-        label: 'DevOps',
-        count: projects.filter((p) => matchesCategory(p, 'devops')).length,
-      },
-      {
         id: 'fullstack',
-        label: 'Fullstack & Backend',
-        count: projects.filter((p) => matchesCategory(p, 'fullstack')).length,
+        label: 'Backend & Fullstack',
+        count: projects.filter((p) => matchesCategory(p, 'fullstack') || matchesCategory(p, 'devops')).length,
       },
       {
-        id: 'mobile',
-        label: 'Mobile Flutter',
-        count: projects.filter((p) => matchesCategory(p, 'mobile')).length,
-      },
-      {
-        id: 'frontend',
-        label: 'React & Frontend',
-        count: projects.filter((p) => matchesCategory(p, 'frontend')).length,
+        id: 'academic',
+        label: 'Projets académiques',
+        count: projects.filter((p) => matchesCategory(p, 'frontend') || matchesCategory(p, 'academic')).length,
       },
     ],
     [projects]

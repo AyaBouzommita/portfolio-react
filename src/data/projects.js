@@ -2,39 +2,54 @@ export const projects = [
   // === AI ENGINEERING, MULTI-AGENTS & VISION ===
   {
     id: "arabic-ocr-multimodal",
-    badge: "Stage NeoLedge 2026",
+    badge: "Projet Vedette · Stage NeoLedge 2026",
     featured: true,
     year: "2026",
     dateLabel: "Juin 2026",
-    stack: "Python / IA",
+    stack: "Python / YOLOv11s / Django",
     competences: ["OCR & Computer Vision", "NLP & LLM", "Backend & API REST", "Docker & CI/CD"],
-    title: "Arabic Multimodal OCR",
-    subtitle: "Pipeline OCR Multilingue, Vision & NLP (Stage NeoLedge)",
+    categories: ["ai"],
+    title: "Arabic Multimodal OCR – Intelligent Document Processing",
+    subtitle: "Computer Vision · OCR · NLP · Multimodal AI",
     description:
-      "Stage d'été de 9 semaines chez NeoLedge (Zarzis) en équipe Scrum de 3 stagiaires : conception d'un pipeline OCR multimodal (arabe, français, anglais) restituant le contenu en Markdown via une API Django REST. Détection de mise en page YOLOv11s (36 classes), prétraitement OpenCV, routage de langue, OCR par région (EasyOCR / PaddleOCR PP-OCRv4), correction contextuelle (AraBERT / RoBERTa), évaluateur CER/WER (JiWER, 45 tests), baseline PaddleOCR (CER aligné 92,69 % → 43,64 % sur 4 824 docs), fine-tuning LoRA/QLoRA Florence-2 et prototype MARBERT.",
+      "Développement d'un pipeline intelligent de traitement de documents multilingues (arabe, français et anglais), combinant détection de mise en page, reconnaissance OCR, correction linguistique et reconstruction multimodale.",
     category: "ai",
-    categoryLabel: "AI Engineering",
+    categoryLabel: "Computer Vision · OCR · NLP",
     image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80",
-    accentColor: "#a855f7",
+    accentColor: "#6366f1",
     liveUrl: null,
     pdfUrl: "/reports/rapport_stage_neoledge%202026.pdf",
     presentationUrl: "/reports/stage2026.pdf",
     githubUrl: "https://github.com/AyaBouzommita/arabic-ocr-multimodal",
-    tags: ["Python", "YOLOv11s / Florence-2", "PaddleOCR / EasyOCR", "AraBERT / MARBERT", "Django REST", "Docker / CI"],
+    tags: ["Python", "YOLOv11s", "AraBERT", "RoBERTa", "Gemini", "Qwen2-VL", "Django REST", "Pytest", "GitHub Actions"],
+    metrics: [
+      { label: "Dataset / Ground Truth", value: "10 045 / 4 824 images" },
+      { label: "mAP50 (après fine-tuning)", value: "0,82 → 0,96" },
+      { label: "mAP50-95", value: "0,47 → 0,81" },
+      { label: "Temps de traitement", value: "18,7 s → 6,9 s (~2,7×)" }
+    ],
+    details: {
+      context: "Les documents administratifs et d'entreprise multilingues (arabe RTL, français, anglais) présentent des mises en page complexes (tableaux, en-têtes, tampons) où les OCR classiques échouent.",
+      objectives: "Concevoir un pipeline modulaire capable de détecter les zones du document, router chaque région selon sa langue, corriger le texte extrait et restituer un Markdown structuré via API.",
+      architecture: "API Django REST orchestrant : 1) Détection de mise en page YOLOv11s (36 classes), 2) Prétraitement OpenCV, 3) Routage de langue & OCR par région (EasyOCR / PaddleOCR PP-OCRv4), 4) Correction contextuelle (AraBERT / RoBERTa), 5) Reconstruction multimodale (Gemini / Qwen2-VL utilisés en inférence).",
+      methodology: "Expérimentation itérative sur plusieurs variantes, fine-tuning de YOLOv11s, définition de contrats JSON versionnés entre modules, évaluation systématique CER/WER (JiWER) et suite de 45 tests Pytest avec CI GitHub Actions.",
+      challenges: "Gestion du sens d'écriture RTL (arabe) mixé avec du LTR, bruit visuel sur documents scannés et contrainte mémoire GPU (4 Go) lors des expérimentations.",
+      limits: "Dépendance à la qualité des scans en entrée et coût d'inférence des modèles multimodaux externes sur de très gros volumes."
+    },
     highlights: [
-      "Pipeline d'équipe (YOLOv11s + OCR + AraBERT/RoBERTa) : temps ÷ 2,7 et CER réduit de 0,7409 à 0,5072",
-      "Baseline PaddleOCR arabe sur 4 824 documents : CER aligné réduit de 92,69 % à 43,64 % (correction RTL)",
-      "Évaluateur CER/WER (JiWER, 45 tests), contrats JSON versionnés et CI GitHub Actions (pytest, flake8, black)",
-      "Fine-tuning LoRA/QLoRA de Florence-2 (~1 100 lignes Python) sous contrainte GPU 4 Go & prototype MARBERT"
+      "Dataset de 10 045 images (4 824 ground truth) : mAP50 amélioré de 0,82 à 0,96 et mAP50-95 de 0,47 à 0,81",
+      "Temps de traitement réduit de 18,7 s à 6,9 s (accélération ~2,7×)",
+      "Contrats JSON versionnés, évaluateur CER/WER (JiWER), 45 tests Pytest et CI GitHub Actions",
+      "Utilisation de Gemini et Qwen2-VL en inférence pour la reconstruction multimodale"
     ]
   },
   {
     id: "autoflow-ai",
-    badge: "Multi-Agents IA · LangGraph",
+    badge: "Projet Vedette · Agentic AI",
     featured: true,
     year: "2026",
     dateLabel: "Nov 2026",
-    stack: "MERN / FastAPI / LangGraph",
+    stack: "Python / LangGraph / MCP",
     competences: [
       "Architecture Multi-Agents",
       "NLP & LLM",
@@ -46,22 +61,36 @@ export const projects = [
       "Déploiement Cloud"
     ],
     categories: ["ai", "fullstack"],
-    title: "AUTOFLOW-AI",
-    subtitle: "Plateforme Multi-Agents d'Automatisation de Workflows & Data Analytics",
+    title: "AutoFlow AI – Agentic Analytics Platform",
+    subtitle: "Agentic AI · LangGraph · MCP · Data Analytics",
     description:
-      "Plateforme intelligente multi-agents d'automatisation et d'analyse de données transformant des fichiers CSV et des instructions en langage naturel en workflows structurés et rapports analytiques. Architecture Full-Stack & AI Engineering : frontend React/Vite (Tailwind CSS, Recharts) déployé sur Vercel, API REST Node.js/Express (JWT, Mongoose, MongoDB Atlas) et service IA Python/FastAPI déployé sur Render. Orchestration multi-agents avec LangGraph & Gemini API (Planning Agent générant le plan d'analyse, validation Human-in-the-Loop avec intégrité SHA-256, puis Execution Agent) couplée à un moteur analytique déterministe Pandas & NumPy (KPIs, agrégations, détection d'anomalies IQR, doublons et valeurs manquantes) avec outils contrôlés par allowlist et conteneurisation Docker.",
+      "Plateforme expérimentale d'agents IA permettant d'orchestrer des tâches d'analyse de données et d'utiliser des outils spécialisés, tout en intégrant des mécanismes déterministes de contrôle et de vérification.",
     category: "ai",
-    categoryLabel: "AI Engineering",
+    categoryLabel: "Agentic AI · LangGraph · MCP",
     image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80",
     accentColor: "#38bdf8",
     liveUrl: "https://autoflow-ai-sage.vercel.app",
     githubUrl: "https://github.com/AyaBouzommita/AUTOFLOW-AI",
-    tags: ["LangGraph (Multi-Agents)", "FastAPI / Gemini", "Pandas / NumPy", "React / Recharts", "Node.js / Express", "MongoDB Atlas", "Render / Vercel", "Docker / JWT"],
+    tags: ["Python", "LangGraph", "Pandas", "NumPy", "MCP", "SHA-256", "IQR"],
+    metrics: [
+      { label: "Orchestration", value: "LangGraph (Planning & Execution)" },
+      { label: "Calculs", value: "100 % déterministes (Pandas/NumPy)" },
+      { label: "Anomalies", value: "Méthode statistique IQR" },
+      { label: "Intégrité", value: "Validation SHA-256 + Allowlist" }
+    ],
+    details: {
+      context: "Les LLM seuls hallucinent fréquemment sur les calculs numériques et manquent de traçabilité lorsqu'on leur confie l'analyse de données métier (CSV).",
+      objectives: "Séparer strictement la planification intelligente (agents IA) de l'exécution numérique (moteur déterministe Python), avec validation humaine (Human-in-the-Loop).",
+      architecture: "Frontend React/Vite (Recharts) sur Vercel, API Node.js/Express (JWT, MongoDB Atlas) et service IA Python/FastAPI sur Render orchestrant LangGraph, outils MCP et moteur Pandas/NumPy.",
+      methodology: "Un Planning Agent génère un plan d'analyse structuré ; l'utilisateur le valide (empreinte SHA-256 vérifiée avant exécution) ; un Execution Agent appelle uniquement des outils autorisés (allowlist) s'appuyant sur Pandas/NumPy et la méthode IQR.",
+      challenges: "Garantir qu'aucun code arbitraire généré par l'IA ne soit exécuté et préserver les résultats déterministes même en cas de timeout de l'API LLM.",
+      limits: "Orienté fichiers CSV tabulaires ; l'extension vers des bases SQL en direct est une perspective d'évolution."
+    },
     highlights: [
-      "Architecture multi-agents LangGraph & Gemini : Planning Agent → validation Human-in-the-Loop (hash SHA-256) → Execution Agent",
-      "Moteur analytique déterministe Pandas & NumPy : KPIs, agrégations, profiling, détection d'anomalies (IQR), doublons et valeurs manquantes",
-      "Sécurité renforcée : authentification JWT, outils contrôlés par allowlist et zéro exécution arbitraire de code IA",
-      "Déploiement Full-Stack conteneurisé Docker : Frontend React/Recharts sur Vercel, Backend & Service IA sur Render, base MongoDB Atlas"
+      "Orchestration des agents avec LangGraph (Planning Agent → Human-in-the-Loop → Execution Agent)",
+      "Analyse déterministe avec Pandas et NumPy (KPIs, agrégations) et détection d'anomalies IQR",
+      "Vérification d'intégrité par SHA-256 et outils contrôlés par allowlist (MCP)",
+      "Rapports de contrôle qualité générés sans exécution arbitraire de code IA"
     ]
   },
   {
@@ -360,19 +389,19 @@ export const projects = [
   // === MOBILE FLUTTER ===
   {
     id: "gestion-oleiculture",
-    badge: "PFA · IA & Mobile",
+    badge: "Projet Vedette · PFA",
     featured: true,
     year: "2026",
     dateLabel: "Mars 2026",
-    stack: "Flutter / IA",
+    stack: "Flutter / FastAPI / RAG",
     competences: ["OCR & Computer Vision", "NLP & LLM", "RAG & Recherche d'Info", "Machine Learning", "Mobile Flutter", "Backend & API REST", "Bases de données", "Docker & CI/CD"],
-    categories: ["mobile", "ai"],
-    title: "Oliveya — Gestion Oléicole IA",
-    subtitle: "Application Mobile RAG, LLM & Vision (PFA)",
+    categories: ["ai"],
+    title: "Oliveya – Plateforme intelligente de gestion oléicole",
+    subtitle: "IA appliquée · Computer Vision · RAG · Mobile",
     description:
-      "Plateforme mobile intelligente de gestion oléicole adaptée au contexte tunisien (PFA). Côté métier : diagnostic des maladies foliaires par image (avec fallback par symptômes) et score de santé dynamique, estimation stratégique (rendement kg/Weba, vente olives vs huile, calcul de la Zakat), planning saisonnier et suivi financier/analytique. Côté technique : Flutter/Dart, backend FastAPI (Python), PostgreSQL, Docker Compose, Edge AI (EfficientNetB0 TFLite, 95,6 % accuracy) et RAG hybride (FAISS + BM25, LangChain, Gemini 1.5 Flash & Ollama Phi-3).",
-    category: "mobile",
-    categoryLabel: "Mobile Flutter",
+      "Conception d'une application intelligente dédiée à la gestion oléicole, intégrant un assistant documentaire RAG, un système de classification des maladies des feuilles d'olivier et des fonctionnalités d'aide à la décision.",
+    category: "ai",
+    categoryLabel: "IA appliquée · Vision · RAG",
     image: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=80",
     accentColor: "#22c55e",
     liveUrl: null,
@@ -380,11 +409,26 @@ export const projects = [
     pdfUrl: "/reports/Rapport_PFA_Aya_Bouzommita.pdf",
     presentationUrl: "/reports/pfa-oliveya.pdf",
     githubUrl: "https://github.com/AyaBouzommita/gestion_oleiculture_app",
-    tags: ["Flutter / Dart", "FastAPI", "RAG (FAISS + BM25)", "Gemini / Ollama", "EfficientNetB0 TFLite", "PostgreSQL / Docker"],
+    tags: ["Flutter", "Python", "FastAPI", "PostgreSQL", "SQLModel", "Docker", "FAISS", "BM25", "Gemini 1.5 Flash", "EfficientNetB0", "TensorFlow Lite", "Ollama / Phi-3"],
+    metrics: [
+      { label: "RAG Hybride (Precision@1)", value: "72 % (vs 60 % dense)" },
+      { label: "RAG Hybride (Recall@5)", value: "92 % · 12 ms" },
+      { label: "Vision (Accuracy)", value: "89,2 % → 95,6 %" },
+      { label: "Vision (AUC)", value: "0,996 (EfficientNetB0)" }
+    ],
+    details: {
+      context: "Les oléiculteurs tunisiens manquent d'outils unifiés pour diagnostiquer rapidement les maladies foliaires et prendre des décisions économiques et agronomiques fiables.",
+      objectives: "Fournir une application mobile tout-en-un combinant diagnostic Edge AI hors-ligne, assistant agronomique sourcé par RAG et aide à la décision (rendement, Zakat, suivi financier).",
+      architecture: "Application mobile Flutter/Dart connectée à un backend FastAPI (Python), PostgreSQL/SQLModel sous Docker Compose, avec inférence locale TensorFlow Lite pour la vision.",
+      methodology: "RAG hybride combinant recherche dense (FAISS) et lexicale (BM25) avec Gemini 1.5 Flash et fallback local Ollama/Phi-3. Classification foliaire par EfficientNetB0 converti en TFLite après augmentation de données.",
+      challenges: "Équilibrer la précision du diagnostic sur smartphone avec des contraintes de latence et de connectivité limitée sur le terrain.",
+      limits: "Sensibilité du modèle de vision aux conditions d'éclairage extrêmes et besoin d'élargir le corpus agronomique régional."
+    },
     highlights: [
-      "Vision Edge AI (EfficientNetB0 → TFLite, 95,6 % accuracy) pour le diagnostic des maladies foliaires",
-      "Moteur RAG hybride (FAISS + BM25, Recall@5 92 %, Precision@1 72 %) couplé à Gemini 1.5 Flash & Ollama",
-      "Architecture conteneurisée (FastAPI + PostgreSQL sous Docker Compose) et suivi analytique (fl_chart)"
+      "RAG hybride (FAISS + BM25) : Precision@1 de 72 % (vs 60 % dense seule), Recall@5 de 92 % en 12 ms",
+      "Classification des maladies (EfficientNetB0 / TFLite) : Accuracy de 89,2 % à 95,6 % après augmentation, AUC = 0,996",
+      "Architecture conteneurisée FastAPI + PostgreSQL/SQLModel sous Docker Compose",
+      "Aide à la décision : rendement kg/Weba, vente olives vs huile, calcul de la Zakat et suivi analytique"
     ]
   },
 
@@ -597,20 +641,32 @@ export const categories = [
 
 export const skills = [
   {
-    category: "AI Engineering, Multi-Agents & Vision",
-    items: ["Python", "YOLOv11s / Florence-2 (LoRA)", "PaddleOCR / EasyOCR / Tesseract", "AraBERT / MARBERT / RoBERTa", "RAG (FAISS + BM25)", "LLM (Gemini / Ollama)", "LangGraph / LangChain (Multi-Agents)", "CNN / TFLite (EfficientNet)"]
+    category: "Artificial Intelligence & Machine Learning",
+    items: ["Python", "PyTorch", "Scikit-learn", "Hugging Face", "TensorFlow"]
   },
   {
-    category: "Fullstack & Backend",
-    items: ["Django REST Framework", "FastAPI", "PostgreSQL", "Node.js / Express", "MongoDB (Atlas)", "ASP.NET Core MVC (EF Core)", "SQL Server", "Java EE (Servlets / JSP)"]
+    category: "Agentic AI & LLM",
+    items: ["LangGraph", "LangChain", "MCP", "RAG", "LoRA", "Transformers"]
+  },
+  {
+    category: "Computer Vision & NLP",
+    items: ["YOLO", "OCR", "AraBERT", "RoBERTa", "Classification d'images et de textes"]
+  },
+  {
+    category: "Backend & Software Engineering",
+    items: ["FastAPI", "Django", "REST APIs", "Node.js", "Architecture logicielle"]
+  },
+  {
+    category: "Data & Databases",
+    items: ["PostgreSQL", "SQL", "MongoDB", "Spark SQL", "Hadoop"]
   },
   {
     category: "Frontend & Mobile",
-    items: ["React.js", "Flutter & Dart", "Tailwind CSS", "JavaScript (ES6+)", "HTML5 & CSS3", "Responsive UI"]
+    items: ["React", "TypeScript", "JavaScript", "Flutter"]
   },
   {
-    category: "Outils & Déploiement",
-    items: ["Render", "Vercel & Vite", "Docker & Compose", "Git & GitHub Actions (CI)", "Azure DevOps (Agile)", "Figma", "GED (NeoLedge)", "Postman"]
+    category: "DevOps & Quality",
+    items: ["Docker", "Git", "GitHub Actions", "Pytest", "CI/CD"]
   }
 ];
 
