@@ -10,7 +10,7 @@ import {
   Loader2,
 } from 'lucide-react';
 
-const TARGET_EMAIL = 'bouzoumit.aya@gmail.com';
+const TARGET_EMAIL = 'bouzoumita.aya@gmail.com';
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
