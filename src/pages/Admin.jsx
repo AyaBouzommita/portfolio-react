@@ -805,7 +805,7 @@ export default function Admin() {
                     />
                     <label className="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold cursor-pointer flex items-center gap-1">
                       <Upload className="w-3.5 h-3.5" />
-                      <span>Upload</span>
+                      <span>Image</span>
                       <input
                         type="file"
                         accept="image/*"
@@ -813,6 +813,69 @@ export default function Admin() {
                         onChange={async (e) => {
                           const url = await uploadFileToStorage(e.target.files?.[0]);
                           if (url) setProjectForm((prev) => ({ ...prev, image: url }));
+                        }}
+                      />
+                    </label>
+                  </div>
+                  <div className="flex gap-2">
+                    <input
+                      placeholder="URL Vidéo de démo (.mp4)"
+                      value={projectForm.video_url}
+                      onChange={(e) => setProjectForm({ ...projectForm, video_url: e.target.value })}
+                      className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm"
+                    />
+                    <label className="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold cursor-pointer flex items-center gap-1">
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>Vidéo</span>
+                      <input
+                        type="file"
+                        accept="video/*"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const url = await uploadFileToStorage(e.target.files?.[0]);
+                          if (url) setProjectForm((prev) => ({ ...prev, video_url: url }));
+                        }}
+                      />
+                    </label>
+                  </div>
+                  <div className="flex gap-2">
+                    <input
+                      placeholder="URL Rapport PDF"
+                      value={projectForm.pdf_url}
+                      onChange={(e) => setProjectForm({ ...projectForm, pdf_url: e.target.value })}
+                      className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm"
+                    />
+                    <label className="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold cursor-pointer flex items-center gap-1">
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>PDF</span>
+                      <input
+                        type="file"
+                        accept=".pdf"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const url = await uploadFileToStorage(e.target.files?.[0]);
+                          if (url) setProjectForm((prev) => ({ ...prev, pdf_url: url }));
+                        }}
+                      />
+                    </label>
+                  </div>
+                  <div className="flex gap-2">
+                    <input
+                      placeholder="URL Présentation PDF"
+                      value={projectForm.presentation_url}
+                      onChange={(e) => setProjectForm({ ...projectForm, presentation_url: e.target.value })}
+                      className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm"
+                    />
+                    <label className="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold cursor-pointer flex items-center gap-1">
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>Slides</span>
+                      <input
+                        type="file"
+                        accept=".pdf"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const url = await uploadFileToStorage(e.target.files?.[0]);
+                          if (url) setProjectForm((prev) => ({ ...prev, presentation_url: url }));
                         }}
                       />
                     </label>
@@ -1161,7 +1224,7 @@ export default function Admin() {
                 <span>Uploader un fichier</span>
                 <input
                   type="file"
-                  accept="image/*,.pdf"
+                  accept="image/*,video/*,.pdf"
                   className="hidden"
                   onChange={async (e) => {
                     const url = await uploadFileToStorage(e.target.files?.[0]);
