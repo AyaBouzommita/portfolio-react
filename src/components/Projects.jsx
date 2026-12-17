@@ -354,12 +354,23 @@ export default function Projects() {
                         <span>Démo Vidéo</span>
                       </button>
                     )}
+                    {project.colabUrl && (
+                      <a
+                        href={project.colabUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-500/10 hover:bg-amber-500 text-amber-700 dark:text-amber-300 hover:text-white dark:hover:text-slate-950 border border-amber-200 dark:border-amber-500/30 text-xs font-semibold transition-all"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>Colab</span>
+                      </a>
+                    )}
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`${
-                        project.liveUrl || project.videoUrl ? 'flex-1' : 'w-full'
+                        project.liveUrl || project.videoUrl || project.colabUrl ? 'flex-1' : 'w-full'
                       } inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition-all`}
                     >
                       <Github className="w-3.5 h-3.5" />

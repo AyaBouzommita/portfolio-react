@@ -62,6 +62,7 @@ const emptyProjectForm = {
   accent_color: '#06b6d4',
   live_url: '',
   github_url: '',
+  colab_url: '',
   video_url: '',
   pdf_url: '',
   presentation_url: '',
@@ -85,6 +86,7 @@ export default function Admin() {
   const [editingProject, setEditingProject] = useState(null);
   const [projectForm, setProjectForm] = useState(emptyProjectForm);
   const [showProjectForm, setShowProjectForm] = useState(false);
+  const [uploadStatus, setUploadStatus] = useState('');
 
   // Profile state
   const [profileForm, setProfileForm] = useState(defaultProfile);
@@ -251,20 +253,28 @@ export default function Admin() {
   const uploadFileToStorage = async (file) => {
     if (!supabase || !file) return null;
     setBusy(true);
+    setUploadStatus(`Upload de "${file.name}" en cours...`);
     try {
       const cleanName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      console.log('[Admin] Uploading to portfolio-media:', cleanName);
       const { error } = await supabase.storage
         .from('portfolio-media')
         .upload(cleanName, file, { upsert: true });
       if (error) {
+        console.error('[Admin] Upload error:', error);
+        setUploadStatus(`Erreur upload : ${error.message}`);
         showToast('error', `Erreur upload: ${error.message}`);
         return null;
       }
       const { data } = supabase.storage.from('portfolio-media').getPublicUrl(cleanName);
+      console.log('[Admin] Upload success, publicUrl:', data.publicUrl);
       await loadMedia();
+      setUploadStatus(`Upload réussi ! Cliquez sur Enregistrer pour sauvegarder.`);
       showToast('success', 'Fichier uploadé et URL mise à jour !');
       return data.publicUrl;
     } catch (err) {
+      console.error('[Admin] Unexpected upload error:', err);
+      setUploadStatus(`Erreur inattendue : ${err?.message || err}`);
       showToast('error', err?.message || 'Erreur inattendue lors de l’upload.');
       return null;
     } finally {
@@ -301,6 +311,7 @@ export default function Admin() {
       accent_color: p.accentColor || '#06b6d4',
       live_url: p.liveUrl || '',
       github_url: p.githubUrl || '',
+      colab_url: p.colabUrl || '',
       video_url: p.videoUrl || '',
       pdf_url: p.pdfUrl || '',
       presentation_url: p.presentationUrl || '',
@@ -354,6 +365,7 @@ export default function Admin() {
       accent_color: projectForm.accent_color || '#06b6d4',
       live_url: projectForm.live_url || null,
       github_url: projectForm.github_url || null,
+      colab_url: projectForm.colab_url || null,
       video_url: projectForm.video_url || null,
       pdf_url: projectForm.pdf_url || null,
       presentation_url: projectForm.presentation_url || null,
@@ -717,6 +729,12 @@ export default function Admin() {
                   </button>
                 </div>
 
+                {uploadStatus && (
+                  <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-200 text-xs font-medium">
+                    {uploadStatus}
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <input
                     required
@@ -797,6 +815,12 @@ export default function Admin() {
                     placeholder="Lien GitHub"
                     value={projectForm.github_url}
                     onChange={(e) => setProjectForm({ ...projectForm, github_url: e.target.value })}
+                    className="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm"
+                  />
+                  <input
+                    placeholder="Lien Google Colab"
+                    value={projectForm.colab_url}
+                    onChange={(e) => setProjectForm({ ...projectForm, colab_url: e.target.value })}
                     className="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm"
                   />
                   <input

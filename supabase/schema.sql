@@ -40,6 +40,7 @@ CREATE TABLE IF NOT EXISTS public.projects (
   accent_color TEXT DEFAULT '#06b6d4',
   live_url TEXT,
   github_url TEXT,
+  colab_url TEXT,
   video_url TEXT,
   pdf_url TEXT,
   presentation_url TEXT,

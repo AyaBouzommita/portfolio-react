@@ -64,6 +64,7 @@ const mapDbProjectToUi = (row) => ({
   accentColor: row.accent_color || '#06b6d4',
   liveUrl: row.live_url || null,
   githubUrl: row.github_url || '',
+  colabUrl: row.colab_url || null,
   videoUrl: row.video_url || null,
   pdfUrl: row.pdf_url || null,
   presentationUrl: row.presentation_url || null,

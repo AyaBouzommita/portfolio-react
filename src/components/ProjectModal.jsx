@@ -196,6 +196,18 @@ export default function ProjectModal({ project, initialShowVideo = false, onClos
             </a>
           )}
 
+          {project.colabUrl && (
+            <a
+              href={project.colabUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 dark:bg-amber-500/10 hover:bg-amber-500 text-amber-700 dark:text-amber-300 hover:text-white dark:hover:text-slate-950 border border-amber-200 dark:border-amber-500/30 text-xs font-semibold transition-all"
+            >
+              <ExternalLink className="w-4 h-4" />
+              <span>Ouvrir dans Colab</span>
+            </a>
+          )}
+
           <a
             href={project.githubUrl}
             target="_blank"
