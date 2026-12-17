@@ -250,17 +250,26 @@ export default function Admin() {
   // Upload helper
   const uploadFileToStorage = async (file) => {
     if (!supabase || !file) return null;
-    const cleanName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-    const { error } = await supabase.storage
-      .from('portfolio-media')
-      .upload(cleanName, file, { upsert: true });
-    if (error) {
-      showToast('error', `Erreur upload: ${error.message}`);
+    setBusy(true);
+    try {
+      const cleanName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      const { error } = await supabase.storage
+        .from('portfolio-media')
+        .upload(cleanName, file, { upsert: true });
+      if (error) {
+        showToast('error', `Erreur upload: ${error.message}`);
+        return null;
+      }
+      const { data } = supabase.storage.from('portfolio-media').getPublicUrl(cleanName);
+      await loadMedia();
+      showToast('success', 'Fichier uploadé et URL mise à jour !');
+      return data.publicUrl;
+    } catch (err) {
+      showToast('error', err?.message || 'Erreur inattendue lors de l’upload.');
       return null;
+    } finally {
+      setBusy(false);
     }
-    const { data } = supabase.storage.from('portfolio-media').getPublicUrl(cleanName);
-    await loadMedia();
-    return data.publicUrl;
   };
 
   // Project CRUD
@@ -811,7 +820,9 @@ export default function Admin() {
                         accept="image/*"
                         className="hidden"
                         onChange={async (e) => {
-                          const url = await uploadFileToStorage(e.target.files?.[0]);
+                          const file = e.target.files?.[0];
+                          e.target.value = '';
+                          const url = await uploadFileToStorage(file);
                           if (url) setProjectForm((prev) => ({ ...prev, image: url }));
                         }}
                       />
