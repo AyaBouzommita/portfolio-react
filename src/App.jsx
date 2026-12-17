@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { PortfolioProvider } from './context/PortfolioContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
@@ -9,6 +11,26 @@ import Skills from './components/Skills';
 import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import Admin from './pages/Admin';
+
+function PortfolioHome({ theme, toggleTheme }) {
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col font-sans selection:bg-cyan-500/20 selection:text-cyan-600 dark:selection:text-cyan-300 transition-colors duration-300">
+      <Navbar theme={theme} toggleTheme={toggleTheme} />
+      <main className="flex-grow">
+        <Hero />
+        <Projects />
+        <Demos />
+        <Reports />
+        <Presentations />
+        <Skills />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
+}
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
@@ -33,19 +55,16 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col font-sans selection:bg-cyan-500/20 selection:text-cyan-600 dark:selection:text-cyan-300 transition-colors duration-300">
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
-      <main className="flex-grow">
-        <Hero />
-        <Projects />
-        <Demos />
-        <Reports />
-        <Presentations />
-        <Skills />
-        <About />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <PortfolioProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route
+            path="/"
+            element={<PortfolioHome theme={theme} toggleTheme={toggleTheme} />}
+          />
+          <Route path="/admin" element={<Admin />} />
+        </Routes>
+      </BrowserRouter>
+    </PortfolioProvider>
   );
 }

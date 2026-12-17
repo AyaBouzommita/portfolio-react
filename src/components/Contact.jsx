@@ -9,6 +9,7 @@ import {
   AlertCircle,
   Loader2,
 } from 'lucide-react';
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
 
 const TARGET_EMAIL = 'bouzoumita.aya@gmail.com';
 const EMAILJS_SERVICE_ID = 'service_kshkwhk';
@@ -52,6 +53,14 @@ export default function Contact() {
       if (!response.ok) {
         const errorText = await response.text();
         throw new Error(errorText || "Échec de l'envoi du message.");
+      }
+
+      if (isSupabaseConfigured && supabase) {
+        await supabase.from('messages').insert({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        });
       }
 
       setStatus('success');

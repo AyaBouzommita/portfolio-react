@@ -1,5 +1,6 @@
 import React from 'react';
-import { Code2, Github, Linkedin, Heart } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Code2, Github, Linkedin, Heart, Lock } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -59,6 +60,13 @@ export default function Footer() {
               <Github className="w-3.5 h-3.5" />
               <span>GitHub</span>
             </a>
+            <Link
+              to="/admin"
+              className="inline-flex items-center gap-1 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
+            >
+              <Lock className="w-3.5 h-3.5" />
+              <span>Admin</span>
+            </Link>
           </div>
         </div>
 

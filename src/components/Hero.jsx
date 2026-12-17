@@ -1,8 +1,9 @@
 import React from 'react';
 import { ArrowRight, Brain, Code2, Github, Linkedin, GraduationCap, Layers } from 'lucide-react';
-import { projects } from '../data/projects';
+import { usePortfolio } from '../context/PortfolioContext';
 
 export default function Hero() {
+  const { projects, profile } = usePortfolio();
   return (
     <section id="home" className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
       {/* Background lights */}
@@ -26,7 +27,7 @@ export default function Hero() {
 
           {/* Main Title */}
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.12] mb-6">
-            Aya Bouzommita <br className="hidden sm:block" />
+            {profile.full_name} <br className="hidden sm:block" />
             <span className="gradient-text">IA, Fullstack & Mobile</span>
           </h1>
 

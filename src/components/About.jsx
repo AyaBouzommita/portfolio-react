@@ -1,8 +1,9 @@
 import React from 'react';
 import { GraduationCap, Brain, Code2, Github, Linkedin, Sparkles } from 'lucide-react';
-import { projects } from '../data/projects';
+import { usePortfolio } from '../context/PortfolioContext';
 
 export default function About() {
+  const { projects, profile } = usePortfolio();
   return (
     <section id="about" className="py-24 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -16,10 +17,10 @@ export default function About() {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                    Aya Bouzommita
+                    {profile.full_name}
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">
-                    Ingénieure GL & SI · IA & Fullstack
+                    {profile.role_title}
                   </p>
                   <span className="inline-flex items-center gap-1 mt-2 px-2.5 py-0.5 rounded-full bg-cyan-50 dark:bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-500/30 text-[11px] font-medium">
                     <Sparkles className="w-3 h-3" /> Cursus Ingénieur
@@ -81,11 +82,11 @@ export default function About() {
             </h2>
 
             <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Actuellement étudiante en <strong className="text-slate-900 dark:text-white">Génie Logiciel et Systèmes d'Information</strong>, je me spécialise dans l'<strong className="text-purple-600 dark:text-purple-400">Intelligence Artificielle</strong> (OCR Multimodal, NLP, Computer Vision, Recherche d'Information).
+              {profile.bio_1}
             </p>
 
             <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-              Au fil de mes stages chez <strong className="text-slate-900 dark:text-white">NeoLedge</strong> et de mes {projects.length} projets GitHub, j'ai développé une solide maîtrise de la conception d'applications de bout en bout (React, Node/Express, ASP.NET Core, Java EE, Flutter et Python).
+              {profile.bio_2}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">

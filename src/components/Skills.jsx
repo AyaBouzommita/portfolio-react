@@ -1,8 +1,9 @@
 import React from 'react';
-import { skills } from '../data/projects';
+import { usePortfolio } from '../context/PortfolioContext';
 import { Cpu, CheckCircle, Brain, Sparkles } from 'lucide-react';
 
 export default function Skills() {
+  const { skills } = usePortfolio();
   return (
     <section id="skills" className="py-24 relative bg-slate-100/70 dark:bg-slate-900/30 border-y border-slate-200 dark:border-slate-800/60 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

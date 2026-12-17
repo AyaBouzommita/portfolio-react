@@ -15,10 +15,11 @@ import {
   RotateCcw,
   Server,
 } from 'lucide-react';
-import { projects, categories } from '../data/projects';
+import { usePortfolio } from '../context/PortfolioContext';
 import ProjectModal from './ProjectModal';
 
 export default function Projects() {
+  const { projects, categories } = usePortfolio();
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedYear, setSelectedYear] = useState('all');
@@ -30,17 +31,17 @@ export default function Projects() {
   const years = useMemo(() => {
     const unique = Array.from(new Set(projects.map((p) => p.year).filter(Boolean)));
     return unique.sort((a, b) => Number(b) - Number(a));
-  }, []);
+  }, [projects]);
 
   const stacks = useMemo(() => {
     return Array.from(new Set(projects.map((p) => p.stack).filter(Boolean))).sort();
-  }, []);
+  }, [projects]);
 
   const competencesList = useMemo(() => {
     const set = new Set();
     projects.forEach((p) => (p.competences || []).forEach((c) => set.add(c)));
     return Array.from(set).sort();
-  }, []);
+  }, [projects]);
 
   const hasActiveFilters =
     activeCategory !== 'all' ||
@@ -84,7 +85,7 @@ export default function Projects() {
 
       return matchesCategory && matchesYear && matchesStack && matchesCompetence && matchesSearch;
     });
-  }, [activeCategory, searchQuery, selectedYear, selectedStack, selectedCompetence]);
+  }, [projects, activeCategory, searchQuery, selectedYear, selectedStack, selectedCompetence]);
 
   return (
     <section id="projects" className="py-24 relative">
