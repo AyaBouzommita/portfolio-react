@@ -11,6 +11,9 @@ import {
 } from 'lucide-react';
 
 const TARGET_EMAIL = 'bouzoumita.aya@gmail.com';
+const EMAILJS_SERVICE_ID = 'service_kshkwhk';
+const EMAILJS_TEMPLATE_ID = 'template_28wffih';
+const EMAILJS_PUBLIC_KEY = 'zxkK6oSZbr7d9pcPe';
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -28,26 +31,27 @@ export default function Contact() {
     setErrorMsg('');
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Accept: 'application/json',
         },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-          _subject: `Nouveau message Portfolio de ${formData.name}`,
-          _template: 'table',
-          _captcha: 'false',
+          service_id: EMAILJS_SERVICE_ID,
+          template_id: EMAILJS_TEMPLATE_ID,
+          user_id: EMAILJS_PUBLIC_KEY,
+          template_params: {
+            title: `Message Portfolio de ${formData.name}`,
+            name: formData.name,
+            email: formData.email,
+            message: formData.message,
+          },
         }),
       });
 
-      const data = await response.json();
-
-      if (!response.ok || data.success === 'false' || data.success === false) {
-        throw new Error(data.message || "Échec de l'envoi du message.");
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(errorText || "Échec de l'envoi du message.");
       }
 
       setStatus('success');
